@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,">
+<title>Lablac — Portofolio Pengambilan Keputusan dalam Komunikasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f7f3; --surface:#ffffff; --surface2:#eef2ef; --ink:#17201c; --muted:#5b6b62; --line:#dde3dd;
+  --teal:#0f766e; --rust:#c05621; --gold:#92400e; --slate:#334155;
+  --c1:#0f766e; --c2:#256d85; --c3:#7c6a2f; --c4:#b45309; --c5:#9a3412; --c6:#166534; --c7:#475569; --c8:#854d0e;
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#111613; --surface:#1a211d; --surface2:#222b25; --ink:#eef3ef; --muted:#a8b8ad; --line:#2e3a32; --teal:#2dd4bf; }
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--teal)} button{font:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px}
+.top{padding:34px 0 10px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--teal)}
+h1{font-family:Lora,serif;font-size:clamp(32px,5vw,54px);line-height:1.02;margin:10px 0 14px;letter-spacing:-.02em;max-width:820px}
+.lead{font-size:18px;color:var(--muted);max-width:760px;margin:0}
+.casebox{margin-top:22px;background:var(--ink);color:#fff;border-radius:var(--radius);padding:20px 22px;display:grid;grid-template-columns:1.3fr .7fr;gap:20px}
+@media(max-width:700px){.casebox{grid-template-columns:1fr}}
+.casebox h2{font-family:Lora,serif;margin:0 0 8px;font-size:22px}
+.casebox p{margin:0;opacity:.92;font-size:15px}
+.q{border-left:3px solid #fbbf24;padding-left:14px;font-style:italic}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 28px}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{font-size:26px;display:block;line-height:1}
+.stat span{font-size:13px;color:var(--muted)}
+/* Diagram layout */
+.main{display:grid;grid-template-columns:1.02fr .98fr;gap:28px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.panel h2{font-family:Lora,serif;margin:0 0 6px;font-size:24px}
+.hint{color:var(--muted);font-size:14px;margin:0 0 16px}
+.diagram-wrap{display:flex;justify-content:center;padding:6px 0 2px}
+svg text{font-family:"Plus Jakarta Sans",sans-serif}
+.slice{cursor:pointer;stroke:var(--surface);stroke-width:3;transition:opacity .2s, transform .2s;transform-origin:200px 200px}
+.slice:hover,.slice:focus{opacity:.88;outline:none}
+.slice.active{stroke:var(--ink);stroke-width:3}
+.center-num{font-size:34px;font-weight:800;fill:var(--ink)}
+.center-title{font-size:13px;font-weight:700;fill:var(--muted)}
+.navlist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+@media(max-width:480px){.navlist{grid-template-columns:1fr}}
+.navbtn{display:flex;align-items:center;gap:10px;text-align:left;background:var(--surface2);border:1px solid transparent;border-radius:12px;padding:10px 12px;color:var(--ink)}
+.navbtn.active{border-color:var(--ink);background:var(--surface);font-weight:800}
+.dot{width:12px;height:12px;border-radius:50%;flex:0 0 12px}
+.detail-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.badge{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;color:#fff}
+.detail h2{font-size:28px}
+.detail p{color:var(--muted)}
+.detail ul{padding-left:18px} .detail li{margin:7px 0}
+.detail li b{color:var(--ink)}
+.highlight{background:var(--surface2);border-radius:14px;padding:16px;margin:16px 0;font-size:15px}
+.highlight b{display:block;margin-bottom:4px}
+.controls{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{border-radius:999px;padding:10px 18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.progress{height:8px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:16px 0 6px}
+.progress i{display:block;height:100%;background:var(--teal);transition:width .3s}
+/* Sections below */
+.section{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.section h2{font-family:Lora,serif;margin:0 0 8px;font-size:26px}
+.section>p{color:var(--muted);margin-top:0;max-width:760px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{text-align:center;font-weight:700} .best{background:#dcfce7;color:#14532d;border-radius:8px;padding:2px 8px}
+@media(max-width:700px){ .tablewrap{overflow:hidden} table{font-size:13px} th,td{padding:8px 6px} }
+.bars{display:grid;gap:12px;margin-top:18px}
+.bar-row{display:grid;grid-template-columns:150px 1fr 52px;gap:12px;align-items:center;font-size:14px}
+@media(max-width:560px){.bar-row{grid-template-columns:110px 1fr 44px}}
+.track{height:14px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.fill{height:100%;border-radius:999px}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
+@media(max-width:900px){.timeline{grid-template-columns:1fr}}
+.tl{border-top:4px solid var(--teal);background:var(--surface2);border-radius:12px;padding:14px}
+.tl b{display:block;font-size:13px} .tl span{font-size:13px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+.mini{background:var(--surface2);border-radius:14px;padding:16px}
+.mini h3{margin:0 0 8px;font-size:16px}
+.mini ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+.questions{counter-reset:q;list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:800px){.questions{grid-template-columns:1fr}}
+.questions li{background:var(--surface2);border-radius:12px;padding:14px 14px 14px 48px;position:relative;font-size:14px}
+.questions li::before{counter-increment:q;content:counter(q);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:13px}
+footer{padding:28px 0 0;color:var(--muted);font-size:13px;text-align:center}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.kpi div{background:var(--surface2);padding:12px;border-radius:12px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Portofolio Ilmu Komunikasi • lablac</div>
+    <h1>Pengambilan Keputusan dalam Komunikasi</h1>
+    <p class="lead">Semua isi portofolio diringkas menjadi satu diagram lingkaran. Ketuk satu irisan untuk membaca bagiannya — tanpa harus menggulir dokumen panjang dari atas ke bawah.</p>
+    <div class="casebox">
+      <div>
+        <h2>Kasus contoh: SegarQu</h2>
+        <p>Merek minuman kemasan lokal dituduh mengandung bahan berbahaya lewat video viral. Tuduhan belum terbukti, hasil lab belum keluar, tetapi tekanan publik sudah nyata. Tim komunikasi harus memutuskan: bicara sekarang, atau menunggu bukti?</p>
+      </div>
+      <div class="q">“Bagaimana SegarQu harus berkomunikasi di tengah tuduhan yang belum terbukti, agar kepercayaan publik terjaga tanpa mengakui kesalahan yang belum tentu terjadi?”</div>
+    </div>
+    <div class="stats" aria-label="Data krisis SegarQu">
+      <div class="stat"><b>2,4 jt</b><span>Penayangan video viral dalam 48 jam</span></div>
+      <div class="stat"><b>68%</b><span>Percakapan bernada negatif di X &amp; TikTok</span></div>
+      <div class="stat"><b>−32%</b><span>Penurunan penjualan dalam 3 hari</span></div>
+      <div class="stat"><b>1.240</b><span>Keluhan masuk ke layanan pelanggan</span></div>
+    </div>
+  </header>
+
+  <main class="main" id="diagram">
+    <section class="panel" aria-label="Diagram lingkaran portofolio">
+      <h2>Diagram Lingkaran — 8 Bagian</h2>
+      <p class="hint">Pusat lingkaran adalah keputusan. Setiap irisan adalah satu tahap berpikir, dari masalah sampai refleksi. Pilih irisan atau tombol di bawahnya.</p>
+      <div class="diagram-wrap">
+        <svg id="donut" viewBox="0 0 400 400" width="100%" style="max-width:440px;height:auto" role="group" aria-label="Diagram lingkaran delapan bagian portofolio">
+          <g id="slices"></g>
+          <circle cx="200" cy="200" r="102" fill="var(--surface)"></circle>
+          <text x="200" y="188" text-anchor="middle" class="center-num" id="centerNum">01</text>
+          <text x="200" y="212" text-anchor="middle" class="center-title" id="centerTitle">PENDAHULUAN</text>
+          <text x="200" y="232" text-anchor="middle" style="font-size:11px;fill:var(--muted)">Ketuk irisan untuk membuka</text>
+        </svg>
+      </div>
+      <div class="navlist" id="navlist"></div>
+      <div class="progress" aria-hidden="true"><i id="progBar" style="width:12.5%"></i></div>
+      <p class="hint" id="progText" style="margin:0">Bagian 1 dari 8</p>
+    </section>
+
+    <article class="panel detail" id="detail" aria-live="polite"></article>
+  </main>
+
+  <section class="section" id="matriks">
+    <h2>Matriks Evaluasi — Sekilas Hasilnya</h2>
+    <p>Kriteria berbobot, skor 1–5. Untuk biaya dan risiko, skor 5 berarti paling baik (paling murah / paling aman). Opsi B menang tipis karena paling seimbang.</p>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>Kriteria (Bobot)</th><th>A: Diam</th><th>B: Transparan</th><th>C: Recall Total</th></tr></thead>
+      <tbody>
+        <tr><td>Efektivitas (30%)</td><td class="num">2 · 0,60</td><td class="num">4 · 1,20</td><td class="num">5 · 1,50</td></tr>
+        <tr><td>Biaya (20%)</td><td class="num">5 · 1,00</td><td class="num">3 · 0,60</td><td class="num">1 · 0,20</td></tr>
+        <tr><td>Risiko Reputasi (25%)</td><td class="num">1 · 0,25</td><td class="num">4 · 1,00</td><td class="num">3 · 0,75</td></tr>
+        <tr><td>Etika (25%)</td><td class="num">2 · 0,50</td><td class="num">4 · 1,00</td><td class="num">5 · 1,25</td></tr>
+        <tr><td><b>Total</b></td><td class="num">2,35</td><td class="num"><span class="best">3,80 ✓ Dipilih</span></td><td class="num">3,70</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="bars" aria-label="Perbandingan skor total">
+      <div class="bar-row"><span>Opsi A — Diam</span><div class="track"><div class="fill" style="width:47%;background:#94a3b8"></div></div><b>2,35</b></div>
+      <div class="bar-row"><span>Opsi B — Transparan</span><div class="track"><div class="fill" style="width:76%;background:#0f766e"></div></div><b>3,80</b></div>
+      <div class="bar-row"><span>Opsi C — Recall</span><div class="track"><div class="fill" style="width:74%;background:#b45309"></div></div><b>3,70</b></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Peta Pemangku Kepentingan &amp; Jadwal 14 Hari</h2>
+    <p>Dua diagram pendukung yang paling sering ditanyakan saat presentasi: siapa yang harus dikelola paling dekat, dan apa yang terjadi hari demi hari setelah keputusan diambil.</p>
+    <div class="grid2">
+      <div class="mini"><h3>Power–Interest: siapa di mana?</h3><ul>
+        <li><b style="color:var(--ink)">Kelola erat (Manage Closely):</b> BPOM &amp; distributor besar</li>
+        <li><b style="color:var(--ink)">Beri informasi terus (Keep Informed):</b> konsumen loyal &amp; ragu</li>
+        <li><b style="color:var(--ink)">Pantau aktif:</b> media &amp; influencer kesehatan</li>
+        <li><b style="color:var(--ink)">Libatkan internal:</b> karyawan — satu suara, jangan menjawab sendiri</li>
+      </ul></div>
+      <div class="mini"><h3>Pesan kunci yang dipakai di semua kanal</h3><ul>
+        <li>“Keselamatan konsumen di atas penjualan.”</li>
+        <li>“Kami tidak bersembunyi: uji lab kami buka, hasilnya dipublikasikan.”</li>
+        <li>“Ragu dengan batch ini? Jangan diminum dulu — kami ganti atau refund.”</li>
+      </ul></div>
+    </div>
+    <div class="timeline">
+      <div class="tl"><b>Jam 0–6</b><span>Pernyataan awal, hotline CS, tarik batch yang diduga. Penanggung jawab: CEO &amp; PR</span></div>
+      <div class="tl"><b>Hari 1</b><span>Video klarifikasi 60 detik &amp; daftar batch aman di website krisis</span></div>
+      <div class="tl"><b>Hari 2–3</b><span>Hasil lab awal dipublikasikan + tanya-jawab live</span></div>
+      <div class="tl"><b>Hari 4–7</b><span>Edukasi proses produksi &amp; uji kualitas</span></div>
+      <div class="tl"><b>Hari 8–14</b><span>Evaluasi sentimen, testimoni distributor, laporan penutup</span></div>
+    </div>
+    <div class="kpi">
+      <div><b>KPI Sentimen:</b> negatif turun 68% → &lt;35% dalam 7 hari</div>
+      <div><b>KPI Layanan:</b> 80% keluhan terjawab dalam 2 jam</div>
+      <div><b>KPI Penjualan:</b> pulih ≥80% dalam 14 hari</div>
+      <div><b>KPI Distributor:</b> 100% aktif memesan lagi di hari ke-10</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Agar Portofolio Ini Jadi Milikmu</h2>
+    <p>Kasus SegarQu di halaman ini adalah contoh fiktif untuk pembelajaran. Jawab pertanyaan berikut, lalu ganti isi tiap irisan dengan kasus nyatamu — strukturnya tetap sama.</p>
+    <ol class="questions">
+      <li>Kasus nyata apa yang mau kamu pakai? Nama organisasi / produknya apa?</li>
+      <li>Apa peranmu: pengamat, tim PR, magang, atau pembuat rekomendasi?</li>
+      <li>Kapan kejadiannya dan berapa lama jangka waktunya?</li>
+      <li>Data apa yang benar-benar kamu punya: sentimen, berita, penjualan, wawancara?</li>
+      <li>Siapa audiens utamanya? Sebut 2–3 segmen paling terdampak.</li>
+      <li>Siapa pemangku kepentingan paling kuat dan paling vokal?</li>
+      <li>Teori mana yang paling kamu kuasai untuk dipertahankan saat presentasi? Pilih 2.</li>
+      <li>Ada batasan etis / hukum soal data yang boleh diungkapkan?</li>
+      <li>Tujuan akhirnya: nilai kuliah, lamaran magang, atau portofolio kerja?</li>
+      <li>Format akhir yang diinginkan: dokumen, slide, atau keduanya?</li>
+    </ol>
+  </section>
+
+  <footer>lablac — Portofolio “Pengambilan Keputusan dalam Komunikasi” • Kasus SegarQu adalah contoh fiktif untuk pembelajaran • Diagram: Pendahuluan → Teori → Analisis → Opsi → Matriks → Keputusan → Implementasi → Refleksi</footer>
+</div>
+
+<script>
+var COLORS=["#0f766e","#256d85","#7c6a2f","#b45309","#9a3412","#166534","#475569","#854d0e"];
+var SECTIONS=[
+{id:1,title:"Pendahuluan",short:"Latar & Pertanyaan",body:"<p>Krisis ini bukan hanya soal produk, tapi soal kecepatan informasi. Tuduhan menyebar lebih cepat daripada klarifikasi: dalam 48 jam, media daring sudah mengutip video viral tanpa verifikasi lab.</p><ul><li><b>Dilema inti:</b> diam dianggap mengakui — membantah keras sebelum ada bukti terlihat defensif.</li><li><b>3 pertanyaan keputusan:</b> kapan merespons? Nada apa — membantah, minta maaf, atau transparan-empatik? Tindakan nyata apa yang menyertainya?</li><li><b>Dampak awal:</b> penjualan −32%, 3 distributor menahan pesanan, #BoikotSegarQu trending.</li></ul>",highlight:"<b>Diagram bagian ini</b>Alur masalah: Video viral → Sentimen negatif → Penjualan turun → Distributor ragu → Pertanyaan keputusan di tengah."},
+{id:2,title:"Kerangka Teori",short:"3 Teori Kunci",body:"<ul><li><b>Bounded Rationality — Herbert Simon:</b> keputusan tak bisa menunggu informasi sempurna. Yang dicari adalah keputusan yang cukup baik, tepat waktu.</li><li><b>SCCT — W. Timothy Coombs:</b> strategi harus sesuai tingkat kesalahan yang dipersepsikan publik. Kasus ini atribusi rendah–menengah, jadi bukan <i>deny</i>, melainkan <i>diminish + rebuild</i>.</li><li><b>Framing — Robert Entman:</b> lawan bingkai “perusahaan menyembunyikan bahaya” dengan bingkai “perusahaan yang terbuka soal pengujian &amp; mengutamakan keselamatan” — konsisten di semua kanal.</li></ul>",highlight:"<b>Titik temu ketiga teori</b>Keputusan di bawah ketidakpastian: cepat, proporsional, dan dibingkai dengan jujur."},
+{id:3,title:"Analisis Situasi",short:"Audiens & Stakeholder",body:"<ul><li><b>Konsumen loyal (35%):</b> menunggu penjelasan — butuh jaminan keamanan.</li><li><b>Konsumen ragu / baru (45%):</b> paling terpengaruh video — butuh bukti, bukan bantahan.</li><li><b>Orang tua:</b> paling sensitif — 78% keluhan bertanya “apakah aman diminum anak saya?”</li><li><b>Konteks:</b> akhir pekan, tim lab libur, BPOM belum bersuara — ruang kosong akan diisi spekulasi.</li><li><b>Stakeholder:</b> BPOM, distributor, karyawan, media &amp; influencer.</li></ul>",highlight:"<b>Data pendukung</b>Sentimen negatif 68% • 1.240 keluhan ke CS • Penjualan −32% dalam 3 hari."},
+{id:4,title:"Opsi Strategi",short:"3 Alternatif",body:"<ul><li><b>Opsi A — Diam &amp; tunggu lab:</b> hemat &amp; tak berisiko salah bicara, tapi ruang kosong diisi hoaks dan distributor makin ragu.</li><li><b>Opsi B — Transparansi proaktif:</b> pernyataan dalam 6 jam, uji di 2 lab independen, hasil dipublikasikan, batch diduga ditarik sementara. Mengendalikan narasi, tapi butuh koordinasi cepat &amp; biaya naik.</li><li><b>Opsi C — Minta maaf &amp; recall total:</b> sinyal etis terkuat, tapi biaya sangat besar, bisa dianggap mengakui kesalahan, dan memicu tuntutan hukum.</li></ul>",highlight:"<b>Diagram bagian ini</b>Pohon keputusan: tiap opsi bercabang ke dampak 24 jam dan dampak 30 hari."},
+{id:5,title:"Matriks Evaluasi",short:"Skor Berbobot",body:"<p>Empat kriteria berbobot — Efektivitas 30%, Biaya 20%, Risiko Reputasi 25%, Etika 25% — memberi total:</p><ul><li><b>Opsi A — Diam: 2,35</b> (murah, tapi lemah di semua hal lain)</li><li><b>Opsi B — Transparan: 3,80</b> (paling seimbang)</li><li><b>Opsi C — Recall Total: 3,70</b> (sangat etis &amp; efektif, tapi mahal)</li></ul><p>Lihat tabel lengkap dan grafik batang di bawah diagram.</p>",highlight:"<b>Cara membaca</b>Opsi B unggul tipis atas C bukan karena paling berani, tapi karena paling seimbang."},
+{id:6,title:"Keputusan Akhir",short:"Pilih Opsi B",body:"<p><b>Keputusan: Opsi B, ditambah penarikan batch terbatas dari Opsi C.</b></p><ul><li><b>Menurut SCCT:</b> atribusi belum jelas — yang dibutuhkan rebuild lewat transparansi, bukan deny atau pengakuan penuh.</li><li><b>Menurut Bounded Rationality:</b> keputusan cukup baik &amp; cepat melindungi reputasi lebih baik daripada keputusan sempurna yang telat 72 jam.</li><li><b>Menurut matriks:</b> skor tertinggi (3,80) dengan risiko reputasi paling rendah di antara opsi realistis.</li></ul>",highlight:"<b>Kalimat keputusan untuk portofolio</b>“SegarQu memilih komunikasi transparan proaktif karena menyeimbangkan kecepatan, kejujuran, dan tanggung jawab.”"},
+{id:7,title:"Implementasi & Pengukuran",short:"Pesan, Kanal, KPI",body:"<ul><li><b>Kanal:</b> Instagram &amp; TikTok (video CEO + QA 60 detik), website krisis (FAQ &amp; batch aman), konferensi pers untuk media &amp; BPOM, WhatsApp broadcast untuk distributor, briefing internal karyawan.</li><li><b>Jadwal:</b> 0–6 jam pernyataan awal → Hari 1 video klarifikasi → Hari 2–3 hasil lab → Hari 4–7 edukasi → Hari 8–14 evaluasi.</li><li><b>KPI:</b> sentimen negatif &lt;35% dalam 7 hari, 80% keluhan terjawab &lt;2 jam, penjualan pulih ≥80% dalam 14 hari, 100% distributor kembali di hari ke-10.</li></ul>",highlight:"<b>Diagram bagian ini</b>Timeline Gantt 14 hari dengan penanggung jawab: CEO, PR, QA, Legal, dan CS."},
+{id:8,title:"Refleksi",short:"Pelajaran & Perbaikan",body:"<ul><li><b>Pelajaran:</b> keputusan komunikasi bukan memilih kalimat paling aman, tapi tindakan yang bisa dipercaya. Transparansi tanpa tindakan nyata hanya retorika.</li><li><b>Kesalahan yang mungkin terjadi:</b> terlalu defensif, bahasa hukum yang kaku, pesan karyawan/distributor tidak seragam, hasil lab diumumkan tanpa konteks awam.</li><li><b>Perbaikan:</b> protokol 6 jam pertama, narasumber terlatih media, template FAQ siap pakai, simulasi krisis 2× setahun, dan arsip keputusan yang bisa diaudit.</li></ul>",highlight:"<b>Siklus refleksi</b>Pengalaman → Observasi data → Analisis teori → Rencana perbaikan → Simulasi berikutnya."}
+];
+var current=0;
+function polar(cx,cy,r,deg){var rad=(deg-90)*Math.PI/180;return [cx+r*Math.cos(rad),cy+r*Math.sin(rad)];}
+function arcPath(cx,cy,rO,rI,a0,a1){var p1=polar(cx,cy,rO,a0),p2=polar(cx,cy,rO,a1),p3=polar(cx,cy,rI,a1),p4=polar(cx,cy,rI,a0);var large=(a1-a0)>180?1:0;return "M"+p1[0]+","+p1[1]+" A"+rO+","+rO+" 0 "+large+" 1 "+p2[0]+","+p2[1]+" L"+p3[0]+","+p3[1]+" A"+rI+","+rI+" 0 "+large+" 0 "+p4[0]+","+p4[1]+" Z";}
+function build(){
+  var g=document.getElementById('slices'); var html='';
+  for(var i=0;i<8;i++){var a0=i*45+1.5,a1=(i+1)*45-1.5;html+='<path class="slice" data-i="'+i+'" tabindex="0" role="button" aria-label="Bagian '+(i+1)+': '+SECTIONS[i].title+'" d="'+arcPath(200,200,186,108,a0,a1)+'" fill="'+COLORS[i]+'"></path>';
+    var mid=i*45+22.5, lp=polar(200,200,147,mid);
+    html+='<text x="'+lp[0]+'" y="'+(lp[1]+5)+'" text-anchor="middle" style="font-size:15px;font-weight:800;fill:#fff;pointer-events:none">'+String(i+1).padStart(2,'0')+'</text>';
+  }
+  g.innerHTML=html;
+  var nav=document.getElementById('navlist'); var nhtml='';
+  SECTIONS.forEach(function(s,i){nhtml+='<button class="navbtn" data-i="'+i+'"><span class="dot" style="background:'+COLORS[i]+'"></span><span>'+String(i+1).padStart(2,'0')+' — '+s.title+'</span></button>';});
+  nav.innerHTML=nhtml;
+  document.querySelectorAll('.slice,.navbtn').forEach(function(el){
+    el.addEventListener('click',function(){select(parseInt(el.getAttribute('data-i'),10));});
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();select(parseInt(el.getAttribute('data-i'),10));}});
+  });
+}
+function select(i){
+  current=i; var s=SECTIONS[i];
+  document.querySelectorAll('.slice').forEach(function(el,idx){el.classList.toggle('active',idx===i);});
+  document.querySelectorAll('.navbtn').forEach(function(el,idx){el.classList.toggle('active',idx===i);});
+  document.getElementById('centerNum').textContent=String(i+1).padStart(2,'0');
+  document.getElementById('centerTitle').textContent=s.title.toUpperCase().slice(0,22);
+  document.getElementById('progBar').style.width=((i+1)/8*100)+'%';
+  document.getElementById('progText').textContent='Bagian '+(i+1)+' dari 8 — '+s.short;
+  document.getElementById('detail').innerHTML=
+    '<div class="detail-top"><span class="badge" style="background:'+COLORS[i]+'">Bagian '+String(i+1).padStart(2,'0')+' • '+s.short+'</span></div>'+
+    '<h2>'+s.title+'</h2>'+s.body+
+    '<div class="highlight">'+s.highlight+'</div>'+
+    '<div class="controls"><button class="btn" id="prevBtn" '+(i===0?'disabled style="opacity:.45"':'')+'>← Sebelumnya</button><button class="btn primary" id="nextBtn">'+(i===7?'Kembali ke awal ↺':'Berikutnya →')+'</button><a class="btn" href="#matriks" style="text-decoration:none;display:inline-flex;align-items:center">Lihat Matriks</a></div>';
+  var prev=document.getElementById('prevBtn'), next=document.getElementById('nextBtn');
+  if(prev) prev.addEventListener('click',function(){if(current>0)select(current-1);});
+  if(next) next.addEventListener('click',function(){select(current===7?0:current+1);});
+  if(window.innerWidth<900){ /* keep focus in place, do not jump */ }
+}
+build(); select(0);
+</script>
+</body>
+</html>
